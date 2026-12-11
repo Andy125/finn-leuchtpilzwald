@@ -1,6 +1,22 @@
 # Finn im Leuchtpilzwald
 
-Ein kleines Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, läuft durch einen nächtlichen Pilzwald, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Drei Level bis zum Mondtor.
+Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 13 Level in acht Welten, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Am Ende wartet der Glibberkönig.
+
+| Nr. | Level | Neue Idee |
+|---|---|---|
+| 1 | Moosweg | Grundlagen |
+| 2 | Kristallhöhle | Kristallstacheln |
+| 3 | Mondbrücken | Planken über Schluchten |
+| 4 | Pilzfedern | Federpilze schleudern hoch |
+| 5 | Frostpfad | Rutschiges Eis, Bröckelplanken, Panzerkäfer |
+| 6 | Wolkenlift | Fahrende Wolken, Aufwinde |
+| 7 | Schlüsselturm | Senkrechter Turm, Schlüssel und Tore |
+| 8 | Giftsumpf | Giftpfützen, Sporenpflanzen |
+| 9 | Dunkelwald | Dunkelheit, Irrlichter |
+| 10 | Windschlucht | Segeln von Aufwind zu Aufwind |
+| 11 | Die Flut | Steigendes Gift, Wettklettern |
+| 12 | Glutkammern | Lava, Feuerpflanzen, Plattformen |
+| 13 | Thron des Glibberkönigs | Bosskampf |
 
 Alles steckt in einer einzigen Datei (`index.html`), ohne Build-Schritt und ohne Abhängigkeiten.
 
@@ -17,7 +33,7 @@ Alles steckt in einer einzigen Datei (`index.html`), ohne Build-Schritt und ohne
 
 ## Selbst anpassen
 
-- **Level:** In `index.html` im Abschnitt `LEVELS`. Jedes Level besteht aus kurzen Befehlen, z. B. `A.G(0,30)` für Boden von Spalte 0 bis 30, `A.P(12,9,5)` für eine Holzplanke, `A.s(22,11,'S')` für einen Gegner. Zeichen: `S` Schleim, `M` Hüpfpilz, `F` Fledermaus, `*` Beere, `H` Herz, `K` Leuchtpfosten, `^` Kristallstacheln, `E` Mondtor.
+- **Level:** In `index.html` im Abschnitt `LEVELS`. Jedes Level besteht aus kurzen Befehlen, z. B. `A.G(0,30)` für Boden von Spalte 0 bis 30, `A.P(12,9,5)` für eine Holzplanke, `A.s(22,11,'S')` für einen Gegner. Zeichen: `S` Schleim, `M` Hüpfpilz, `F` Fledermaus, `R` Panzerkäfer, `X` Sporenpflanze, `O` Irrlicht, `Y` Glibberkönig, `*` Beere, `H` Herz, `k` Schlüssel, `K` Leuchtpfosten, `^` Stacheln, `J` Federpilz, `E` Mondtor. Weitere Befehle: `A.I()` Eisboden, `A.L()` Gift- oder Lavabecken, `A.C()` Bröckelplanken, `A.D()` Tor, `A.U()` Aufwind, `A.mp()` fahrende Plattform. Jedes Level hat eine Welt (`th`): wald, hoehle, abend, eis, sumpf, himmel, dunkel, vulkan, thron.
 - **Sprunghöhe und Tempo:** in `stepPlay` (`p.vy=-6.1` ist die Sprungkraft, `max=1.9` die Laufgeschwindigkeit).
 - **Figuren:** Die Pixelbilder stehen als Textzeilen im Code, jeder Buchstabe ist eine Farbe.
 

@@ -1,5 +1,5 @@
 // Offline-Speicher: Das Spiel läuft nach dem ersten Öffnen auch ohne Internet.
-const CACHE = 'finn-v1';
+const CACHE = 'finn-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
