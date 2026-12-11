@@ -1,6 +1,6 @@
 # Finn im Leuchtpilzwald
 
-Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 13 Level in acht Welten, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Am Ende wartet der Glibberkönig.
+Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 23 Level in vierzehn Welten, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Zwei Bosse warten: der Glibberkönig und die Schattenmotte.
 
 | Nr. | Level | Neue Idee |
 |---|---|---|
@@ -17,6 +17,20 @@ Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 1
 | 11 | Die Flut | Steigendes Gift, Wettklettern |
 | 12 | Glutkammern | Lava, Feuerpflanzen, Plattformen |
 | 13 | Thron des Glibberkönigs | Bosskampf |
+| 14 | Mondkrater | Wenig Schwerkraft |
+| 15 | Schalterwerk | Hebel für rote und blaue Blöcke |
+| 16 | Sturmküste | Windböen, Meer |
+| 17 | Tropfsteingrotte | Fallende Tropfsteine, Schlüssel |
+| 18 | Portalgarten | Leuchtringe als Teleporter |
+| 19 | Förderwerk | Förderbänder |
+| 20 | Kanonenfeste | Kanonen |
+| 21 | Lawine | Wettlauf gegen die Lawine |
+| 22 | Sternenpfad | Leichte Sprünge, Plattformen, Aufwinde |
+| 23 | Nest der Schattenmotte | Zweiter Bosskampf |
+
+## Zahlentore-Edition (merk.html)
+
+Eine zweite Variante zum Üben einer 100er-Merkliste (Zahl → Bild). Zahlentore und das Mondtor fragen unterwegs Zahl-Bild-Paare ab. Die Liste trägt man unten auf der Seite selbst ein; sie wird nur im Browser des Geräts gespeichert und ist nicht Teil dieses Repos. Auf dem iPhone: `merk.html` in Safari öffnen und ebenfalls „Zum Home-Bildschirm“ wählen.
 
 Alles steckt in einer einzigen Datei (`index.html`), ohne Build-Schritt und ohne Abhängigkeiten.
 
@@ -33,7 +47,8 @@ Alles steckt in einer einzigen Datei (`index.html`), ohne Build-Schritt und ohne
 
 ## Selbst anpassen
 
-- **Level:** In `index.html` im Abschnitt `LEVELS`. Jedes Level besteht aus kurzen Befehlen, z. B. `A.G(0,30)` für Boden von Spalte 0 bis 30, `A.P(12,9,5)` für eine Holzplanke, `A.s(22,11,'S')` für einen Gegner. Zeichen: `S` Schleim, `M` Hüpfpilz, `F` Fledermaus, `R` Panzerkäfer, `X` Sporenpflanze, `O` Irrlicht, `Y` Glibberkönig, `*` Beere, `H` Herz, `k` Schlüssel, `K` Leuchtpfosten, `^` Stacheln, `J` Federpilz, `E` Mondtor. Weitere Befehle: `A.I()` Eisboden, `A.L()` Gift- oder Lavabecken, `A.C()` Bröckelplanken, `A.D()` Tor, `A.U()` Aufwind, `A.mp()` fahrende Plattform. Jedes Level hat eine Welt (`th`): wald, hoehle, abend, eis, sumpf, himmel, dunkel, vulkan, thron.
+- **Bauen:** Der Quelltext liegt in `src/game.html`. Nach Änderungen `python3 build.py` ausführen, das erzeugt `index.html` und `merk.html`.
+- **Level:** In `src/game.html` im Abschnitt `LEVELS`. Jedes Level besteht aus kurzen Befehlen, z. B. `A.G(0,30)` für Boden von Spalte 0 bis 30, `A.P(12,9,5)` für eine Holzplanke, `A.s(22,11,'S')` für einen Gegner. Zeichen: `S` Schleim, `M` Hüpfpilz, `F` Fledermaus, `R` Panzerkäfer, `X` Sporenpflanze, `O` Irrlicht, `Y` Glibberkönig, `*` Beere, `H` Herz, `k` Schlüssel, `K` Leuchtpfosten, `^` Stacheln, `J` Federpilz, `E` Mondtor, `W` Schattenmotte, `Q` Hebel, `T` Tropfstein, `V` Kanone, `1`–`6` Leuchtringe (1↔2, 3↔4, 5↔6). Weitere Befehle: `A.I()` Eisboden, `A.L()` Gift- oder Lavabecken, `A.C()` Bröckelplanken, `A.D()` Tor, `A.U()` Aufwind, `A.mp()` fahrende Plattform, `A.fill(x,y,b,h,'r')` rote bzw. `'u'` blaue Schalterblöcke, `'<'` `'>'` Förderbänder. Level-Optionen: `grav`/`jv` Schwerkraft und Sprungkraft, `wind`, `scroll` (Lawine), `flood`. Jedes Level hat eine Welt (`th`): wald, hoehle, abend, eis, sumpf, himmel, dunkel, vulkan, thron, mond, werk, kueste, garten, burg, sterne.
 - **Sprunghöhe und Tempo:** in `stepPlay` (`p.vy=-6.1` ist die Sprungkraft, `max=1.9` die Laufgeschwindigkeit).
 - **Figuren:** Die Pixelbilder stehen als Textzeilen im Code, jeder Buchstabe ist eine Farbe.
 

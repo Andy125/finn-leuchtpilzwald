@@ -1,0 +1,18 @@
+<style>
+.merk{max-width:980px;margin:0 auto 48px;padding:0 16px}
+.merk div.box{background:var(--case);border-radius:14px;padding:16px}
+.merk h2{font:700 24px/1.1 "Pixelify Sans",monospace;color:#ffd166;margin:0 0 6px}
+.merk p{color:var(--soft);margin:0 0 10px;max-width:70ch}
+.merk textarea{width:100%;min-height:180px;border-radius:10px;border:2px solid var(--case2);background:#120d2b;color:var(--ink);padding:10px 12px;font:16px/1.5 system-ui,sans-serif}
+.merk .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.merk button{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--mint);color:#11202a;font:700 15px "Pixelify Sans",monospace}
+.merk button.alt{background:transparent;border:2px solid var(--case2);color:var(--soft)}
+.merk span{color:var(--soft);font-size:15px}
+</style>
+<section class="merk"><div class="box">
+<h2>Zahlentore und deine Merkliste</h2>
+<p>In jedem Level versperren Zahlentore den Weg, und auch das Mondtor stellt eine Frage. Wähle mit den Pfeilen das passende Bild und bestätige mit Springen, oder tippe die Antwort direkt an. Richtig beim ersten Versuch gibt 300 Punkte und ein Herz. Bilder, die du falsch hattest, kommen öfter dran. Den Merkbereich wählst du auf dem Titelbild mit dem Samen-Knopf.</p>
+<p>__LISTNOTE__</p>
+<textarea id="ml" spellcheck="false" aria-label="Merkliste, ein Bild pro Zeile" placeholder="1 Bild für die Eins&#10;2 Bild für die Zwei&#10;…"></textarea>
+<div class="row"><button id="mlSave">Liste speichern</button><button id="mlStats" class="alt">Lernstand zurücksetzen</button><span id="mlInfo"></span></div>
+</div></section>
