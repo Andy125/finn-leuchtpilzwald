@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Finn im Leuchtpilzwald</title>
-<meta name="claude:search" content="Ein Jump'n'Run in detaillierter Pixeloptik im Stil alter DOS-Plattformspiele. Ein Wüstenfuchs mit Rucksack reist durch 13 Level in acht Welten von Pilzwald über Eis, Wolken, Giftsumpf und Vulkan bis zum Bosskampf, sammelt Glühbeeren, gleitet mit seinen Ohren und verwandelt Gegner mit Leuchtsamen in Blumen. Mit Levelauswahl, Tastatur- und Touch-Steuerung.">
+<meta name="claude:search" content="Merk-Edition mit Zahlentoren: unterwegs fragen Tore Zahl-Bild-Paare einer eigenen 100er-Merkliste ab. Ein Jump'n'Run in detaillierter Pixeloptik im Stil alter DOS-Plattformspiele. Ein Wüstenfuchs mit Rucksack reist durch 13 Level in acht Welten von Pilzwald über Eis, Wolken, Giftsumpf und Vulkan bis zum Bosskampf, sammelt Glühbeeren, gleitet mit seinen Ohren und verwandelt Gegner mit Leuchtsamen in Blumen. Mit Levelauswahl, Tastatur- und Touch-Steuerung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -91,10 +91,29 @@ kbd{font:600 13px "Pixelify Sans",monospace;background:var(--case2);border-radiu
 <div><b>Leuchtsamen</b><span><kbd>X</kbd> oder <kbd>J</kbd> wirft einen Samen. Gegner werden zu Blumen. Panzerkäfer brauchen zwei Treffer. <kbd>P</kbd> pausiert.</span></div>
 <div><b>Levelauswahl</b><span>Auf dem Titelbild wählst du mit <kbd>←</kbd> <kbd>→</kbd> jedes Level, das du schon erreicht hast. Am Handy mit den Pfeilknöpfen.</span></div>
 </section>
+<style>
+.merk{max-width:980px;margin:0 auto 48px;padding:0 16px}
+.merk div.box{background:var(--case);border-radius:14px;padding:16px}
+.merk h2{font:700 24px/1.1 "Pixelify Sans",monospace;color:#ffd166;margin:0 0 6px}
+.merk p{color:var(--soft);margin:0 0 10px;max-width:70ch}
+.merk textarea{width:100%;min-height:180px;border-radius:10px;border:2px solid var(--case2);background:#120d2b;color:var(--ink);padding:10px 12px;font:16px/1.5 system-ui,sans-serif}
+.merk .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.merk button{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--mint);color:#11202a;font:700 15px "Pixelify Sans",monospace}
+.merk button.alt{background:transparent;border:2px solid var(--case2);color:var(--soft)}
+.merk span{color:var(--soft);font-size:15px}
+</style>
+<section class="merk"><div class="box">
+<h2>Zahlentore und deine Merkliste</h2>
+<p>In jedem Level versperren Zahlentore den Weg, und auch das Mondtor stellt eine Frage. Wähle mit den Pfeilen das passende Bild und bestätige mit Springen, oder tippe die Antwort direkt an. Richtig beim ersten Versuch gibt 300 Punkte und ein Herz. Bilder, die du falsch hattest, kommen öfter dran. Den Merkbereich wählst du auf dem Titelbild mit dem Samen-Knopf.</p>
+<p>Deine 100er-Liste ist schon eingetragen. Du kannst hier einzelne Bilder ändern, eines pro Zeile („1 Baum“ oder „1. Baum“). Änderungen bleiben auf diesem Gerät gespeichert.</p>
+<textarea id="ml" spellcheck="false" aria-label="Merkliste, ein Bild pro Zeile" placeholder="1 Bild für die Eins&#10;2 Bild für die Zwei&#10;…"></textarea>
+<div class="row"><button id="mlSave">Liste speichern</button><button id="mlStats" class="alt">Lernstand zurücksetzen</button><span id="mlInfo"></span></div>
+</div></section>
+<script>window.FINN_CFG={"merk": true, "schalter": true, "list": ["Baum", "Lichtschalter", "Hocker", "Auto", "Hand", "Würfel", "Zwerg", "Achterbahn", "Katze", "Bibel", "Fußball", "Geist", "Fahrstuhl", "Herz", "Ritter", "Teenager", "Kartenspiel", "Abendverkehr", "Abendessen", "Tagesschau", "Bett", "Bettdecke", "Kissen", "Nachttisch", "Wecker", "Schublade", "Vorhang", "Mond", "Sterne", "Kleiderschrank", "Badewanne", "Duschschlauch", "Schwamm", "Seife", "Handtücher", "Medizinschrank", "Waschbecken", "Rasierapparat", "Zahnbürste", "Toilette", "Herd", "Pfanne", "Spülbecken", "Papierkorb", "Kühlschrank", "Milch", "Butter", "Mikrowelle", "Teller", "Besteck", "Sofa", "Tisch", "Lampe", "Bücherregal", "Fernseher", "Fernbedienung", "Videorekorder", "Stereoanlage", "Pflanze", "Teppich", "Weg", "Zaun", "Sandkasten", "Schaufel", "Rasenmäher", "Rasen", "Gartenschlauch", "Gartenmöbel", "Schaukel", "Brunnen", "Bürotisch", "Papier", "Schreibzeug", "Telefon", "Computer", "Tastatur", "Drucker", "Kabel", "Aktenordner", "Faxgerät", "Stoßstange", "Motorhaube", "Scheibenwischer", "Scheibe", "Lenkrad", "Hupe", "Schaltknüppel", "Autoradio", "Handschuhfach", "Kofferraum", "Füße", "Knie", "Oberschenkel", "Gesäß", "Hüfte", "Brust", "Schulter", "Hals", "Gesicht", "Haare"]}</script>
 <script>
 {
 const W=320,H=180,T=16,fl=Math.floor;
-const CFG=window.FINN_CFG||{},MERK=!!CFG.merk,EMBED=!!CFG.embed;
+const CFG=window.FINN_CFG||{},EMBED=!!CFG.embed,SCHALTER=!!CFG.schalter;let MERK=!!CFG.merk;
 const cv=document.getElementById('game'),cx=cv.getContext('2d');
 cx.imageSmoothingEnabled=false;
 
@@ -492,7 +511,7 @@ function toggleSw(s){const ns=1-sw,ch=ns===0?'r':'u';let blocked=false;overTiles
 /* ================= Merkliste und Zahlentore ================= */
 const RANGES=[{n:'Alle 1–100',a:1,b:100},{n:'1–20',a:1,b:20},{n:'21–30',a:21,b:30},{n:'31–40',a:31,b:40},{n:'41–50',a:41,b:50},{n:'51–60',a:51,b:60},{n:'61–70',a:61,b:70},{n:'71–80',a:71,b:80},{n:'81–90',a:81,b:90},{n:'91–100',a:91,b:100},{n:'Meine schwachen',weak:1}];
 let LIST=Array(100).fill(''),mstat={},rg=0,lastN=0;
-try{const s=JSON.parse(localStorage.getItem('finn-merk-liste')||'null');if(Array.isArray(s)&&s.some(Boolean))LIST=s.slice(0,100);else if(Array.isArray(CFG.list))LIST=CFG.list.slice(0,100);mstat=JSON.parse(localStorage.getItem('finn-merk-stats')||'{}')||{};rg=Math.min(RANGES.length-1,+localStorage.getItem('finn-merk-bereich')||0)}catch(e){if(Array.isArray(CFG.list))LIST=CFG.list.slice(0,100)}
+try{const s=JSON.parse(localStorage.getItem('finn-merk-liste')||'null');if(Array.isArray(s)&&s.some(Boolean))LIST=s.slice(0,100);else if(Array.isArray(CFG.list))LIST=CFG.list.slice(0,100);mstat=JSON.parse(localStorage.getItem('finn-merk-stats')||'{}')||{};rg=Math.min(RANGES.length-1,+localStorage.getItem('finn-merk-bereich')||0);if(SCHALTER){const v=localStorage.getItem('finn-zahlentore');MERK=v!=='aus'}}catch(e){if(Array.isArray(CFG.list))LIST=CFG.list.slice(0,100)}
 while(LIST.length<100)LIST.push('');
 const listCount=()=>LIST.filter(Boolean).length;
 function mpool(){const R=RANGES[rg];let a=[];for(let n=1;n<=100;n++)if(LIST[n-1])a.push(n);
@@ -626,9 +645,10 @@ function step(){
  const tp=tap;tap=null;
  if(state==='title'){tick++;
   let d=(E.l?-1:0)+(E.r?1:0);if(tp&&tp.x<.25)d=-1;if(tp&&tp.x>.75)d=1;
-  if(MERK&&E.t){rg=(rg+1)%RANGES.length;sfx('sel');try{localStorage.setItem('finn-merk-bereich',rg)}catch(e){}}
+  if(SCHALTER&&E.t){if(!MERK){MERK=true;rg=0}else if(rg<RANGES.length-1)rg++;else MERK=false;sfx('sel');try{localStorage.setItem('finn-merk-bereich',rg);localStorage.setItem('finn-zahlentore',MERK?'an':'aus')}catch(e){}}
+  else if(MERK&&E.t){rg=(rg+1)%RANGES.length;sfx('sel');try{localStorage.setItem('finn-merk-bereich',rg)}catch(e){}}
   else if(d){const n=Math.max(0,Math.min(unlock,sel+d));if(n!==sel){sel=n;art=themeArt(LEVELS[sel].th);sfx('sel')}}
-  else if(E.j||(!MERK&&E.t)||tp)startGame(sel)}
+  else if(E.j||(!MERK&&!SCHALTER&&E.t)||tp)startGame(sel)}
  else if(state==='quiz'){tick++;const q=quiz;if(E.l)q.sel=(q.sel+2)%3;if(E.r)q.sel=(q.sel+1)%3;let pk=E.j||E.t?q.sel:-1;
   if(tp){const X=tp.x*W,Y=tp.y*H;for(let i=0;i<3;i++){const r=optRect(i);if(X>=r.x&&X<=r.x+r.w&&Y>=r.y-2&&Y<=r.y+r.h+2)pk=i}}
   if(pk>=0)answerQuiz(pk)}
@@ -778,7 +798,8 @@ function drawTitle(){const ox=Math.round(tick*.4);bg(ox,60);fx(ox);
  const f=fl(tick/8)%2?'run1':'run2';cx.drawImage(fox[f][1],W/2-30,96,60,66);
  cx.fillStyle='rgba(12,8,30,.45)';cx.fillRect(0,8,W,84);
  txt('Finn',W/2,8,'center','#5ff2c4',40);txt(MERK?'Zahlentore-Edition':'im Leuchtpilzwald',W/2,50,'center','#fff',13);
- if(MERK){cx.fillStyle='rgba(12,8,30,.6)';cx.fillRect(0,92,W,14);txt(listCount()?'Merkbereich: '+RANGES[rg].n+'  ·  Samen wechselt':'Merkliste unten auf der Seite eintragen',W/2,94,'center',listCount()?'#5ff2c4':'#ff9ab0',9)}
+ if(SCHALTER&&!MERK){cx.fillStyle='rgba(12,8,30,.6)';cx.fillRect(0,92,W,14);txt('Zahlentore: aus  ·  Samen schaltet ein',W/2,94,'center','#b9b0dc',9)}
+ if(MERK){cx.fillStyle='rgba(12,8,30,.6)';cx.fillRect(0,92,W,14);txt(listCount()?'Zahlentore: '+RANGES[rg].n+'  ·  Samen wechselt':'Merkliste unten auf der Seite eintragen',W/2,94,'center',listCount()?'#5ff2c4':'#ff9ab0',9)}
  const L_=LEVELS[sel];txt((sel>0?'◀  ':'    ')+'Level '+(sel+1)+' · '+L_.name+(sel<unlock?'  ▶':'    '),W/2,70,'center','#ffd166',11);
  if(fl(tick/30)%2)txt('Springen oder Tippen zum Starten',W/2,84,'center','#b9b0dc',9);
  if(best&&!EMBED)txt('Bestwert '+best,W-6,H-12,'right','#ffffff',9);txt(`${unlock+1} von ${LEVELS.length} Leveln frei`,6,H-12,'left','#ffffff',9)}

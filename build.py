@@ -19,8 +19,12 @@ def variant(merk, lst=None, note=''):
         h = h.replace('<!--CFG-->\n', '').replace('<!--MERKUI-->\n', '')
     return h
 
-open('index.html', 'w', encoding='utf-8').write(variant(False))
 liste = json.load(open('src/liste.json', encoding='utf-8'))
+haupt = variant(True, liste, 'Deine 100er-Liste ist schon eingetragen. Du kannst hier einzelne Bilder ändern, eines pro Zeile („1 Baum“ oder „1. Baum“). Änderungen bleiben auf diesem Gerät gespeichert.')
+haupt = haupt.replace('window.FINN_CFG={"merk": true,', 'window.FINN_CFG={"merk": true, "schalter": true,', 1)
+for a_, b_ in [('<title>Finn Zahlentore</title>', '<title>Finn im Leuchtpilzwald</title>'), ('<h1>Finn · Zahlentore</h1>', '<h1>Finn im Leuchtpilzwald</h1>'), ('href="merk.webmanifest"', 'href="manifest.webmanifest"'), ('content="Finn Merk">', 'content="Finn">')]:
+    haupt = haupt.replace(a_, b_)
+open('index.html', 'w', encoding='utf-8').write(haupt)
 open('merk.html', 'w', encoding='utf-8').write(variant(True, liste,
     'Deine 100er-Liste ist schon eingetragen. Du kannst hier einzelne Bilder ändern, eines pro Zeile („1 Baum“ oder „1. Baum“). Änderungen bleiben auf diesem Gerät gespeichert.'))
 def embed():

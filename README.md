@@ -28,6 +28,10 @@ Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 2
 | 22 | Sternenpfad | Leichte Sprünge, Plattformen, Aufwinde |
 | 23 | Nest der Schattenmotte | Zweiter Bosskampf |
 
+## Zahlentore
+
+Auch die normale App (`index.html`) hat die Zahlentore. Auf dem Titelbild schaltet der Samen-Knopf durch: alle Zahlen, einzelne Bereiche, die schwachen Bilder und «aus».
+
 ## Zahlentore-Edition (merk.html)
 
 Eine zweite Variante zum Üben einer 100er-Merkliste (Zahl → Bild). Zahlentore und das Mondtor fragen unterwegs Zahl-Bild-Paare ab. Die 100er-Liste steht in `src/liste.json` und ist fest eingebaut. Einzelne Bilder lassen sich unten auf der Seite ändern; solche Änderungen bleiben im Browser des Geräts gespeichert. Auf dem iPhone: `merk.html` in Safari öffnen und ebenfalls „Zum Home-Bildschirm“ wählen.
