@@ -20,8 +20,9 @@ def variant(merk, lst=None, note=''):
     return h
 
 open('index.html', 'w', encoding='utf-8').write(variant(False))
-open('merk.html', 'w', encoding='utf-8').write(variant(True, None,
-    'Trag hier deine 100 Merkbilder ein, eines pro Zeile in der Reihenfolge 1 bis 100. Zeilen wie „1 Apfel“ oder „1. Apfel“ gehen auch. Die Liste bleibt nur auf diesem Gerät gespeichert und wird nirgends hochgeladen.'))
+liste = json.load(open('src/liste.json', encoding='utf-8'))
+open('merk.html', 'w', encoding='utf-8').write(variant(True, liste,
+    'Deine 100er-Liste ist schon eingetragen. Du kannst hier einzelne Bilder ändern, eines pro Zeile („1 Baum“ oder „1. Baum“). Änderungen bleiben auf diesem Gerät gespeichert.'))
 def embed():
     h = src.replace('<!--CFG-->\n', '').replace('<!--MERKUI-->\n', '')
     h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>window.FINN_CFG={"embed":true}</script>', 1)

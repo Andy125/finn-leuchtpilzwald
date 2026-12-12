@@ -30,7 +30,7 @@ Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 2
 
 ## Zahlentore-Edition (merk.html)
 
-Eine zweite Variante zum Üben einer 100er-Merkliste (Zahl → Bild). Zahlentore und das Mondtor fragen unterwegs Zahl-Bild-Paare ab. Die Liste trägt man unten auf der Seite selbst ein; sie wird nur im Browser des Geräts gespeichert und ist nicht Teil dieses Repos. Auf dem iPhone: `merk.html` in Safari öffnen und ebenfalls „Zum Home-Bildschirm“ wählen.
+Eine zweite Variante zum Üben einer 100er-Merkliste (Zahl → Bild). Zahlentore und das Mondtor fragen unterwegs Zahl-Bild-Paare ab. Die 100er-Liste steht in `src/liste.json` und ist fest eingebaut. Einzelne Bilder lassen sich unten auf der Seite ändern; solche Änderungen bleiben im Browser des Geräts gespeichert. Auf dem iPhone: `merk.html` in Safari öffnen und ebenfalls „Zum Home-Bildschirm“ wählen.
 
 Alles steckt in einer einzigen Datei (`index.html`), ohne Build-Schritt und ohne Abhängigkeiten.
 
