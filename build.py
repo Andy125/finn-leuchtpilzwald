@@ -22,6 +22,14 @@ def variant(merk, lst=None, note=''):
 open('index.html', 'w', encoding='utf-8').write(variant(False))
 open('merk.html', 'w', encoding='utf-8').write(variant(True, None,
     'Trag hier deine 100 Merkbilder ein, eines pro Zeile in der Reihenfolge 1 bis 100. Zeilen wie „1 Apfel“ oder „1. Apfel“ gehen auch. Die Liste bleibt nur auf diesem Gerät gespeichert und wird nirgends hochgeladen.'))
+def embed():
+    h = src.replace('<!--CFG-->\n', '').replace('<!--MERKUI-->\n', '')
+    h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>window.FINN_CFG={"embed":true}</script>', 1)
+    for l in ['<link rel="manifest" href="manifest.webmanifest">\n', '<link rel="apple-touch-icon" href="icon-180.png">\n', '<link rel="icon" type="image/png" href="icon-192.png">\n']:
+        h = h.replace(l, '')
+    return h
+os.makedirs('dist', exist_ok=True)
+open('dist/eingebettet.html', 'w', encoding='utf-8').write(embed())
 priv = sys.argv[1] if len(sys.argv) > 1 else None
 if priv:
     lst = json.load(open(priv, encoding='utf-8'))

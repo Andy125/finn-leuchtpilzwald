@@ -22,7 +22,12 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-touch-callout:none}
 button{font:inherit;color:inherit;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.embed body{padding:0}.embed .top,.embed .help{display:none!important}
+.embed .case{max-width:none;margin:0;border-radius:0;padding:8px 10px 10px;box-shadow:none;background:#120d2b}
+.embed .screen{display:grid;place-items:center}.embed .screen canvas{width:min(100%,calc((100vh - 112px)*16/9));height:auto;max-width:100%}
+.embed .pad{display:flex!important}.embed .controls{justify-content:space-between!important;margin-top:8px}
 </style>
+<script>if(window.FINN_CFG&&window.FINN_CFG.embed)document.documentElement.classList.add('embed')</script>
 </head>
 <body>
 <style>
@@ -89,7 +94,7 @@ kbd{font:600 13px "Pixelify Sans",monospace;background:var(--case2);border-radiu
 <script>
 {
 const W=320,H=180,T=16,fl=Math.floor;
-const CFG=window.FINN_CFG||{},MERK=!!CFG.merk;
+const CFG=window.FINN_CFG||{},MERK=!!CFG.merk,EMBED=!!CFG.embed;
 const cv=document.getElementById('game'),cx=cv.getContext('2d');
 cx.imageSmoothingEnabled=false;
 
@@ -394,7 +399,11 @@ const LEVELS=[
 /* ================= Spielzustand ================= */
 let L,p,ens,items,cps,exit,seeds,parts,ebul,movers,props,crum,switches=[],pads=[],stal=[],gates=[],sw=0,avX=0,quiz=null,cam={x:0,y:0},score=0,lives=3,berries=0,lvl=0,sel=0,state='title',timer=0,tick=0,banner=0,best=0,unlock=0,msg='',msgT=0,shake=0,floodY=0,jsq=null,boss=null,art;
 try{best=+localStorage.getItem('finn-best')||0;unlock=Math.min(LEVELS.length-1,+localStorage.getItem('finn-unlock')||0)}catch(e){}
-sel=unlock;art=themeArt(LEVELS[sel].th);
+sel=unlock;
+if(EMBED){const q=new URLSearchParams(location.search);unlock=Math.max(0,Math.min(LEVELS.length-1,Math.floor(+q.get('unlock')||0)));sel=q.has('level')?Math.max(0,Math.min(unlock,Math.floor(+q.get('level')||0))):unlock}
+art=themeArt(LEVELS[sel].th);
+let gemeldet=false;
+function melde(typ){if(!EMBED)return;try{parent.postMessage({finn:typ,geschafft:state==='done'||state==='win',level:lvl,punkte:score,beeren:berries,name:LEVELS[lvl].name},location.origin)}catch(e){}}
 
 function tile(tx,ty){if(tx<0||tx>=L.w)return '#';if(ty<0||ty>=L.h)return '.';return L.map[ty][tx]}
 const isS=c=>'#BIJD<>'.includes(c)||(c==='r'&&sw===0)||(c==='u'&&sw===1);
@@ -624,12 +633,14 @@ function step(){
   if(tp){const X=tp.x*W,Y=tp.y*H;for(let i=0;i<3;i++){const r=optRect(i);if(X>=r.x&&X<=r.x+r.w&&Y>=r.y-2&&Y<=r.y+r.h+2)pk=i}}
   if(pk>=0)answerQuiz(pk)}
  else if(state==='quizok'){tick++;if(--timer<=0)state='play'}
- else if(state==='play')stepPlay(I,E.j,E.t);
- else if(state==='dead'){tick++;p.vy+=.25;p.y+=p.vy;if(--timer<=0){lives--;if(lives<=0){state='over';timer=40;sel=lvl;save()}else{state='play';p.hearts=3;respawn()}}}
+ else if(state==='play'){stepPlay(I,E.j,E.t);if(EMBED&&(tick%30===0||state!=='play'))melde('stand')}
+ else if(state==='dead'){tick++;p.vy+=.25;p.y+=p.vy;if(--timer<=0){lives--;if(lives<=0){state='over';timer=40;sel=lvl;save();melde('stand')}else{state='play';p.hearts=3;respawn()}}}
+ else if(state==='done'&&EMBED){tick++;if(timer>0)timer--;else if((E.j||tp)&&!gemeldet){gemeldet=true;melde('ende')}}
+ else if(state==='over'&&EMBED){tick++;if(timer>0)timer--;else if((E.j||tp)&&!gemeldet){gemeldet=true;melde('ende')}}
  else if(state==='done'){tick++;if(timer>0)timer--;else if(E.j||tp){if(lvl<LEVELS.length-1){lvl++;loadLevel(lvl)}else{state='win';timer=40;save()}}}
  else if(state==='over'||state==='win'){tick++;if(timer>0)timer--;else if(E.j||tp){sel=Math.min(unlock,state==='win'?0:lvl);art=themeArt(LEVELS[sel].th);state='title'}}
 }
-function save(){if(score>best)best=score;try{localStorage.setItem('finn-best',best);localStorage.setItem('finn-unlock',unlock)}catch(e){}}
+function save(){if(EMBED)return;if(score>best)best=score;try{localStorage.setItem('finn-best',best);localStorage.setItem('finn-unlock',unlock)}catch(e){}}
 
 /* ================= Zeichnen ================= */
 function txt(s,x,y,al='left',col='#fff',sz=10){cx.font=`${sz}px "Pixelify Sans",monospace`;cx.textAlign=al;cx.textBaseline='top';cx.fillStyle='rgba(15,8,30,.85)';cx.fillText(s,x+1,y+1);cx.fillStyle=col;cx.fillText(s,x,y)}
@@ -770,7 +781,7 @@ function drawTitle(){const ox=Math.round(tick*.4);bg(ox,60);fx(ox);
  if(MERK){cx.fillStyle='rgba(12,8,30,.6)';cx.fillRect(0,92,W,14);txt(listCount()?'Merkbereich: '+RANGES[rg].n+'  ·  Samen wechselt':'Merkliste unten auf der Seite eintragen',W/2,94,'center',listCount()?'#5ff2c4':'#ff9ab0',9)}
  const L_=LEVELS[sel];txt((sel>0?'◀  ':'    ')+'Level '+(sel+1)+' · '+L_.name+(sel<unlock?'  ▶':'    '),W/2,70,'center','#ffd166',11);
  if(fl(tick/30)%2)txt('Springen oder Tippen zum Starten',W/2,84,'center','#b9b0dc',9);
- if(best)txt('Bestwert '+best,W-6,H-12,'right','#ffffff',9);txt(`${unlock+1} von ${LEVELS.length} Leveln frei`,6,H-12,'left','#ffffff',9)}
+ if(best&&!EMBED)txt('Bestwert '+best,W-6,H-12,'right','#ffffff',9);txt(`${unlock+1} von ${LEVELS.length} Leveln frei`,6,H-12,'left','#ffffff',9)}
 function draw(){
  cx.imageSmoothingEnabled=false;
  if(state==='title'){drawTitle();return}
@@ -783,8 +794,8 @@ function draw(){
    if(i===q.sel&&!ok){cx.fillStyle='#5ff2c4';cx.fillRect(r.x,r.y,3,r.h)}txt(o.t,W/2,r.y+4,'center',wr?'#ff9ab0':'#ffffff',12)});
   if(!ok&&q.wrong.length)txt('Versuch es nochmal',W/2,160,'center','#ff9ab0',8)}
  else if(state==='pause'){shade(.55);txt('Pause',W/2,70,'center','#fff',22);txt('P oder Knopf zum Weiterspielen',W/2,100,'center','#b9b0dc',10)}
- else if(state==='done'){shade(.5);txt('Geschafft!',W/2,52,'center','#5ff2c4',24);txt(L.name+' ist frei',W/2,84,'center','#fff',11);if(!timer&&fl(tick/30)%2)txt(lvl<LEVELS.length-1?'Springen oder Tippen: nächstes Level':'Springen oder Tippen zum Abschluss',W/2,108,'center','#ffd166',10)}
- else if(state==='over'){shade();txt('Spiel vorbei',W/2,46,'center','#ff7eb6',24);txt('Punkte '+score+'   Bestwert '+best,W/2,82,'center','#fff',11);if(!timer&&fl(tick/30)%2)txt('Tippen: weiter ab diesem Level',W/2,108,'center','#ffd166',10)}
+ else if(state==='done'){shade(.5);txt('Geschafft!',W/2,52,'center','#5ff2c4',24);txt(L.name+' ist frei',W/2,84,'center','#fff',11);if(!timer&&fl(tick/30)%2)txt(EMBED?'Tippen zum Weitermachen':lvl<LEVELS.length-1?'Springen oder Tippen: nächstes Level':'Springen oder Tippen zum Abschluss',W/2,108,'center','#ffd166',10)}
+ else if(state==='over'){shade();txt(EMBED?'Leider nicht geschafft':'Spiel vorbei',W/2,46,'center','#ff7eb6',EMBED?20:24);txt(EMBED?'Punkte '+score:'Punkte '+score+'   Bestwert '+best,W/2,82,'center','#fff',11);if(!timer&&fl(tick/30)%2)txt(EMBED?'Tippen zum Weitermachen':'Tippen: weiter ab diesem Level',W/2,108,'center','#ffd166',10)}
  else if(state==='win'){shade();txt('Alle Welten sind frei!',W/2,40,'center','#5ff2c4',20);txt('Finn hat alle '+LEVELS.length+' Level geschafft.',W/2,72,'center','#fff',11);txt('Punkte '+score+'   Bestwert '+best,W/2,90,'center','#ffd166',11);if(!timer&&fl(tick/30)%2)txt('Tippen zum Titelbild',W/2,116,'center','#b9b0dc',10)}
 }
 
@@ -799,7 +810,7 @@ if(mlEl){const info=document.getElementById('mlInfo');
   LIST=out;try{localStorage.setItem('finn-merk-liste',JSON.stringify(LIST))}catch(e){}show();info.textContent+=' · gespeichert'});
  document.getElementById('mlStats').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure){mstat={};try{localStorage.removeItem('finn-merk-stats')}catch(_){}b.textContent='Lernstand zurückgesetzt';delete b.dataset.sure}else{b.dataset.sure=1;b.textContent='Wirklich? Nochmal tippen'}})}
 window.__finn={go:i=>{unlock=LEVELS.length-1;startGame(i)},q:()=>quiz,g:()=>gates.length,get st(){return {state,lvl,x:p&&p.x,y:p&&p.y,hearts:p&&p.hearts,boss:boss&&boss.hp,keys:p&&p.keys,exitHidden:exit&&exit.hidden}}};
-if('serviceWorker' in navigator&&location.hostname.endsWith('github.io')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(!EMBED&&'serviceWorker' in navigator&&location.hostname.endsWith('github.io')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 (document.fonts&&document.fonts.load?document.fonts.load('10px "Pixelify Sans"').catch(()=>{}):Promise.resolve()).then(()=>requestAnimationFrame(loop));
 }
 </script>
