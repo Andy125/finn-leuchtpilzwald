@@ -369,7 +369,7 @@ const LEVELS=[
   A.G(0,20);A.s(2,11,'P');A.row(5,11,4,'*',2);A.B(21,2,2,10);A.s(18,11,'1');A.s(25,11,'2');
   A.G(21,44);A.s(30,11,'S');A.s(34,11,'M');A.s(42,11,'3');
   A.B(55,6,6,1);A.s(57,5,'4');A.row(56,4,4,'*');A.s(62,3,'F');
-  A.G(71,95);A.s(73,11,'K');A.s(78,11,'R');A.s(82,11,'5');A.B(84,3,10,1);A.B(84,4,1,8);A.B(93,4,1,8);A.s(86,11,'6');A.row(87,11,5,'*');A.s(91,10,'H');
+  A.G(71,95);A.s(73,11,'K');A.s(78,11,'R');A.s(82,11,'5');A.B(84,3,10,1);A.B(84,4,1,8);A.B(93,4,1,5);A.s(86,11,'6');A.row(87,11,5,'*');A.s(91,10,'H');
   A.G(96,129);A.s(100,11,'S');A.s(104,11,'X');A.L(108,112);A.mp(109,9,2,1,0,.03);A.s(116,11,'M');A.s(124,11,'E')}},
  {name:'Förderwerk',th:'werk',hint:'Förderbänder ziehen dich mit',w:130,h:15,cmd:A=>{
   A.G(0,14);A.s(2,11,'P');A.row(5,11,3,'*');
@@ -813,7 +813,7 @@ if(mlEl){const info=document.getElementById('mlInfo');
    if(m){const n=+m[1];if(n>=1&&n<=100){out[n-1]=m[2].trim().slice(0,40);seq=n}}else if(seq<100){out[seq]=line.slice(0,40);seq++}}
   LIST=out;try{localStorage.setItem('finn-merk-liste',JSON.stringify(LIST))}catch(e){}show();info.textContent+=' · gespeichert'});
  document.getElementById('mlStats').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure){mstat={};try{localStorage.removeItem('finn-merk-stats')}catch(_){}b.textContent='Lernstand zurückgesetzt';delete b.dataset.sure}else{b.dataset.sure=1;b.textContent='Wirklich? Nochmal tippen'}})}
-window.__finn={tp:(x,y)=>{p.x=x*16+3;p.y=y*16+2;p.vx=p.vy=0},go:i=>{unlock=LEVELS.length-1;startGame(i)},q:()=>quiz,g:()=>gates.length,get st(){return {state,lvl,x:p&&p.x,y:p&&p.y,hearts:p&&p.hearts,boss:boss&&boss.hp,keys:p&&p.keys,exitHidden:exit&&exit.hidden}}};
+window.__finn={maps:()=>LEVELS.map(d=>{const r=build(d.w,d.h,d.cmd);return {name:d.name,g:r.g.map(x=>x.join('')),m:r.movers.map(m=>({x0:m.x0,y0:m.y0,w:m.w,dx:m.dx,dy:m.dy})),grav:d.grav||.32,jv:d.jv||6.1}}),tp:(x,y)=>{p.x=x*16+3;p.y=y*16+2;p.vx=p.vy=0},go:i=>{unlock=LEVELS.length-1;startGame(i)},q:()=>quiz,g:()=>gates.length,get st(){return {state,lvl,x:p&&p.x,y:p&&p.y,hearts:p&&p.hearts,boss:boss&&boss.hp,keys:p&&p.keys,exitHidden:exit&&exit.hidden}}};
 if(!EMBED&&'serviceWorker' in navigator&&location.hostname.endsWith('github.io')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 (document.fonts&&document.fonts.load?document.fonts.load('10px "Pixelify Sans"').catch(()=>{}):Promise.resolve()).then(()=>requestAnimationFrame(loop));
 }
