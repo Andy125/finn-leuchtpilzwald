@@ -1,6 +1,6 @@
 # Finn im Leuchtpilzwald
 
-Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 23 Level in vierzehn Welten, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Zwei Bosse warten: der Glibberkönig und die Schattenmotte.
+Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 43 Level in siebzehn Welten, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Vier Bosskämpfe warten: der Glibberkönig und die Schattenmotte, jeweils zweimal.
 
 | Nr. | Level | Neue Idee |
 |---|---|---|
@@ -27,6 +27,26 @@ Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 2
 | 21 | Lawine | Wettlauf gegen die Lawine |
 | 22 | Sternenpfad | Leichte Sprünge, Plattformen, Aufwinde |
 | 23 | Nest der Schattenmotte | Zweiter Bosskampf |
+| 24 | Herbstwald | Bekannte Ideen im Herbst |
+| 25 | Taktwerk | Taktblöcke im Wechsel |
+| 26 | Wüstensturm | Wind und Treibsand |
+| 27 | Korallenriff | Schwimmen |
+| 28 | Sprungturm | Senkrechter Turm mit Federpilzen |
+| 29 | Dunkle Minen | Dunkelheit, Förderbänder, Tropfsteine |
+| 30 | Wolkenmeer | Lange Wolkenreise |
+| 31 | Mondbasis | Mondschwerkraft mit Hebeln |
+| 32 | Lavafluss | Steigende Lava |
+| 33 | Rückkehr des Glibberkönigs | Bosskampf, 14 Treffer |
+| 34 | Portallabyrinth | Ringe über Mauern |
+| 35 | Eisrutsche | Schnellere Lawine |
+| 36 | Tiefseegraben | Schwimmen, Schlüssel und Tore |
+| 37 | Treibsand | Treibsand, Kanonen, Federpilze |
+| 38 | Gewitterturm | Turm mit Kanonen |
+| 39 | Taktwerk Zwei | Takt, Bänder, Hebel |
+| 40 | Sternenfall | Bröckelnde Sterne, Irrlichter |
+| 41 | Spiegelsee | Tauchen unter Felsen |
+| 42 | Letzter Aufstieg | Alles zusammen, Gift steigt |
+| 43 | Herz der Schattenmotte | Letzter Bosskampf, 16 Treffer |
 
 ## Zahlentore
 
@@ -52,7 +72,8 @@ Alles steckt in einer einzigen Datei (`index.html`), ohne Build-Schritt und ohne
 ## Selbst anpassen
 
 - **Bauen:** Der Quelltext liegt in `src/game.html`. Nach Änderungen `python3 build.py` ausführen, das erzeugt `index.html` und `merk.html`.
-- **Level:** In `src/game.html` im Abschnitt `LEVELS`. Jedes Level besteht aus kurzen Befehlen, z. B. `A.G(0,30)` für Boden von Spalte 0 bis 30, `A.P(12,9,5)` für eine Holzplanke, `A.s(22,11,'S')` für einen Gegner. Zeichen: `S` Schleim, `M` Hüpfpilz, `F` Fledermaus, `R` Panzerkäfer, `X` Sporenpflanze, `O` Irrlicht, `Y` Glibberkönig, `*` Beere, `H` Herz, `k` Schlüssel, `K` Leuchtpfosten, `^` Stacheln, `J` Federpilz, `E` Mondtor, `W` Schattenmotte, `Q` Hebel, `T` Tropfstein, `V` Kanone, `1`–`6` Leuchtringe (1↔2, 3↔4, 5↔6). Weitere Befehle: `A.I()` Eisboden, `A.L()` Gift- oder Lavabecken, `A.C()` Bröckelplanken, `A.D()` Tor, `A.U()` Aufwind, `A.mp()` fahrende Plattform, `A.fill(x,y,b,h,'r')` rote bzw. `'u'` blaue Schalterblöcke, `'<'` `'>'` Förderbänder. Level-Optionen: `grav`/`jv` Schwerkraft und Sprungkraft, `wind`, `scroll` (Lawine), `flood`. Jedes Level hat eine Welt (`th`): wald, hoehle, abend, eis, sumpf, himmel, dunkel, vulkan, thron, mond, werk, kueste, garten, burg, sterne.
+- **Level:** In `src/game.html` im Abschnitt `LEVELS`. Jedes Level besteht aus kurzen Befehlen, z. B. `A.G(0,30)` für Boden von Spalte 0 bis 30, `A.P(12,9,5)` für eine Holzplanke, `A.s(22,11,'S')` für einen Gegner. Zeichen: `S` Schleim, `M` Hüpfpilz, `F` Fledermaus, `R` Panzerkäfer, `X` Sporenpflanze, `O` Irrlicht, `Y` Glibberkönig, `*` Beere, `H` Herz, `k` Schlüssel, `K` Leuchtpfosten, `^` Stacheln, `J` Federpilz, `E` Mondtor, `W` Schattenmotte, `Q` Hebel, `T` Tropfstein, `V` Kanone, `1`–`6` Leuchtringe (1↔2, 3↔4, 5↔6). Weitere Befehle: `A.I()` Eisboden, `A.L()` Gift- oder Lavabecken, `A.C()` Bröckelplanken, `A.D()` Tor, `A.U()` Aufwind, `A.mp()` fahrende Plattform, `A.fill(x,y,b,h,'r')` rote bzw. `'u'` blaue Schalterblöcke, `'<'` `'>'` Förderbänder, `'z'`/`'y'` Taktblöcke, `'w'` Wasser zum Schwimmen. Level-Optionen: `bossHp`, `grav`/`jv` Schwerkraft und Sprungkraft, `wind`, `scroll` (Lawine), `flood`. Jedes Level hat eine Welt (`th`): wald, hoehle, abend, eis, sumpf, himmel, dunkel, vulkan, thron, mond, werk, kueste, garten, burg, sterne, herbst, wueste, tiefsee.
+- **Prüfen:** `tools/pruefe-level.py` rechnet für jedes Level nach, ob das Mondtor erreichbar ist.
 - **Sprunghöhe und Tempo:** in `stepPlay` (`p.vy=-6.1` ist die Sprungkraft, `max=1.9` die Laufgeschwindigkeit).
 - **Figuren:** Die Pixelbilder stehen als Textzeilen im Code, jeder Buchstabe ist eine Farbe.
 

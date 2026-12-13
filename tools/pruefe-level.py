@@ -21,7 +21,7 @@ def run(lv):
         for f in (-1,-.5,0,.5,1):
             mx=m['x0']+f*m['dx'];my=m['y0']+f*m['dy']
             for k in range(int(m['w']//16)): movers.add((int(mx//16)+k,int(my//16)))
-    def grd(x,y): c=t(x,y);return c in SOL or c in '=Cru' or (x,y) in movers or c=='D'
+    def grd(x,y): c=t(x,y);return c in SOL or c in '=Cruzy' or (x,y) in movers or c=='D'
     def stand(x,y): return 0<=x<W and 0<=y<H and passable(x,y) and not deadly(x,y) and grd(x,y+1) and t(x,y)!='D'
     start=next((x,y) for y in range(H) for x in range(W) if g[y][x]=='P')
     exits={(x,y) for y in range(H) for x in range(W) if g[y][x]=='E'}
@@ -51,6 +51,14 @@ def run(lv):
             _,x,y=n
             if not passable(x,y) or deadly(x,y): continue
             if stand(x,y): add(('s',x,y))
+            # Schwimmen: im Wasser in alle Richtungen, an der Oberfläche heraus springen
+            if t(x,y)=='w':
+                for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+                    if passable(nx,ny) and not deadly(nx,ny): add(('a',nx,ny))
+                if t(x,y-1)!='w':
+                    for k in (1,2,3):
+                        for dx in (-2,-1,0,1,2):
+                            if passable(x+dx,y-k): add(('a',x+dx,y-k))
             # Aufwind trägt nach oben
             if t(x,y)=='U' and passable(x,y-1): add(('a',x,y-1))
             # Gleiten: eine Reihe tiefer, bis zu 3 Spalten seitlich
