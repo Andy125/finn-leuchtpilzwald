@@ -1,6 +1,6 @@
 # Finn im Leuchtpilzwald
 
-Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 43 Level in siebzehn Welten, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Vier Bosskämpfe warten: der Glibberkönig und die Schattenmotte, jeweils zweimal.
+Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 63 Level in zwanzig Welten, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Fünf Bosskämpfe warten, im letzten Level der Glibberkönig und die Schattenmotte zugleich. Ab Level 44 stehen Rätsel im Mittelpunkt.
 
 | Nr. | Level | Neue Idee |
 |---|---|---|
@@ -46,7 +46,27 @@ Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 4
 | 40 | Sternenfall | Bröckelnde Sterne, Irrlichter |
 | 41 | Spiegelsee | Tauchen unter Felsen |
 | 42 | Letzter Aufstieg | Alles zusammen, Gift steigt |
-| 43 | Herz der Schattenmotte | Letzter Bosskampf, 16 Treffer |
+| 43 | Herz der Schattenmotte | Bosskampf, 16 Treffer |
+| 44 | Kistenkunde | Kisten auf Druckplatten, Kiste als Stufe |
+| 45 | Glockenspiel | Glockenmelodien nachspielen |
+| 46 | Rechenpfad | Rechentore mit drei Tunneln |
+| 47 | Kristalljagd | Fünf versteckte Kristalle |
+| 48 | Uhrwerk | Zeitknöpfe, Brücke per Samenwurf |
+| 49 | Regenwald | Kisten, Wasser, Platten |
+| 50 | Tempel der Glocken | Lange Melodien, Hebel, Rechentor |
+| 51 | Kistenlabyrinth | Drei Kisten, drei Platten |
+| 52 | Kristallriff | Kristalle unter Wasser |
+| 53 | Zahlenwüste | Drei Rechentore im Wind |
+| 54 | Mondlabor | Kisten und Zeitbrücke bei wenig Schwerkraft |
+| 55 | Glockenhöhle | Glocken im Dunkeln |
+| 56 | Sprintwerk | Wettlauf gegen die Zeit |
+| 57 | Kristallsturm | Sechs Kristalle gegen den Wind |
+| 58 | Rätselburg | Rechentore und Kanonen |
+| 59 | Großes Kistenwerk | Kisten, Hebel, Platten |
+| 60 | Glockenwolken | Melodien über den Wolken |
+| 61 | Alles im Takt | Takt, Kiste, Knopf, Kristall |
+| 62 | Die große Prüfung | Alle Rätselarten |
+| 63 | Doppelte Gefahr | Zwei Bosse zugleich |
 
 ## Zahlentore
 
@@ -72,7 +92,7 @@ Alles steckt in einer einzigen Datei (`index.html`), ohne Build-Schritt und ohne
 ## Selbst anpassen
 
 - **Bauen:** Der Quelltext liegt in `src/game.html`. Nach Änderungen `python3 build.py` ausführen, das erzeugt `index.html` und `merk.html`.
-- **Level:** In `src/game.html` im Abschnitt `LEVELS`. Jedes Level besteht aus kurzen Befehlen, z. B. `A.G(0,30)` für Boden von Spalte 0 bis 30, `A.P(12,9,5)` für eine Holzplanke, `A.s(22,11,'S')` für einen Gegner. Zeichen: `S` Schleim, `M` Hüpfpilz, `F` Fledermaus, `R` Panzerkäfer, `X` Sporenpflanze, `O` Irrlicht, `Y` Glibberkönig, `*` Beere, `H` Herz, `k` Schlüssel, `K` Leuchtpfosten, `^` Stacheln, `J` Federpilz, `E` Mondtor, `W` Schattenmotte, `Q` Hebel, `T` Tropfstein, `V` Kanone, `1`–`6` Leuchtringe (1↔2, 3↔4, 5↔6). Weitere Befehle: `A.I()` Eisboden, `A.L()` Gift- oder Lavabecken, `A.C()` Bröckelplanken, `A.D()` Tor, `A.U()` Aufwind, `A.mp()` fahrende Plattform, `A.fill(x,y,b,h,'r')` rote bzw. `'u'` blaue Schalterblöcke, `'<'` `'>'` Förderbänder, `'z'`/`'y'` Taktblöcke, `'w'` Wasser zum Schwimmen. Level-Optionen: `bossHp`, `grav`/`jv` Schwerkraft und Sprungkraft, `wind`, `scroll` (Lawine), `flood`. Jedes Level hat eine Welt (`th`): wald, hoehle, abend, eis, sumpf, himmel, dunkel, vulkan, thron, mond, werk, kueste, garten, burg, sterne, herbst, wueste, tiefsee.
+- **Level:** In `src/game.html` im Abschnitt `LEVELS`. Jedes Level besteht aus kurzen Befehlen, z. B. `A.G(0,30)` für Boden von Spalte 0 bis 30, `A.P(12,9,5)` für eine Holzplanke, `A.s(22,11,'S')` für einen Gegner. Zeichen: `S` Schleim, `M` Hüpfpilz, `F` Fledermaus, `R` Panzerkäfer, `X` Sporenpflanze, `O` Irrlicht, `Y` Glibberkönig, `*` Beere, `H` Herz, `k` Schlüssel, `K` Leuchtpfosten, `^` Stacheln, `J` Federpilz, `E` Mondtor, `W` Schattenmotte, `Q` Hebel, `T` Tropfstein, `V` Kanone, `1`–`6` Leuchtringe (1↔2, 3↔4, 5↔6). Weitere Befehle: `A.I()` Eisboden, `A.L()` Gift- oder Lavabecken, `A.C()` Bröckelplanken, `A.D()` Tor, `A.U()` Aufwind, `A.mp()` fahrende Plattform, `A.fill(x,y,b,h,'r')` rote bzw. `'u'` blaue Schalterblöcke, `'<'` `'>'` Förderbänder, `'z'`/`'y'` Taktblöcke, `'w'` Wasser zum Schwimmen, `'%'` Kiste, `'_'` Druckplatte, `'&'` Rücksetzstein, `'g'` Rätseltor (öffnet, wenn alle Platten, Glocken `'b'` und Kristalle `'$'` links davon gelöst sind), `'~'` Zeitknopf mit Zeittoren `'h'` und Zeitbrücken `'v'`, `A.riddle(x)` Rechentor. Level-Optionen: `timer` (Zeitknopf in Bildern, 60 = 1 Sekunde), `bellPlus` (längere Melodien), `bossHp`, `grav`/`jv` Schwerkraft und Sprungkraft, `wind`, `scroll` (Lawine), `flood`. Jedes Level hat eine Welt (`th`): wald, hoehle, abend, eis, sumpf, himmel, dunkel, vulkan, thron, mond, werk, kueste, garten, burg, sterne, herbst, wueste, tiefsee, tempel, regenwald.
 - **Prüfen:** `tools/pruefe-level.py` rechnet für jedes Level nach, ob das Mondtor erreichbar ist.
 - **Sprunghöhe und Tempo:** in `stepPlay` (`p.vy=-6.1` ist die Sprungkraft, `max=1.9` die Laufgeschwindigkeit).
 - **Figuren:** Die Pixelbilder stehen als Textzeilen im Code, jeder Buchstabe ist eine Farbe.

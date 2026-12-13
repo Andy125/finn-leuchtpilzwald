@@ -2,7 +2,7 @@
 # Karten vorher im Browser holen: __finn.maps() als JSON nach /tmp/maps.json speichern.
 import json,math
 L=json.load(open('/tmp/maps.json'))
-SOL=set('#BIJ<>')
+SOL=set('#BIJ<>')   # Kisten, Rätsel-, Zeittore und Brücken gelten als lösbar (die Rätsel selbst prüft der Browsertest)
 def run(lv):
     g=lv['g'];H=len(g);W=len(g[0])
     t=lambda x,y:'#' if x<0 or x>=W else ('.' if y<0 or y>=H else g[y][x])
@@ -21,7 +21,7 @@ def run(lv):
         for f in (-1,-.5,0,.5,1):
             mx=m['x0']+f*m['dx'];my=m['y0']+f*m['dy']
             for k in range(int(m['w']//16)): movers.add((int(mx//16)+k,int(my//16)))
-    def grd(x,y): c=t(x,y);return c in SOL or c in '=Cruzy' or (x,y) in movers or c=='D'
+    def grd(x,y): c=t(x,y);return c in SOL or c in '=Cruzyv%' or (x,y) in movers or c=='D'
     def stand(x,y): return 0<=x<W and 0<=y<H and passable(x,y) and not deadly(x,y) and grd(x,y+1) and t(x,y)!='D'
     start=next((x,y) for y in range(H) for x in range(W) if g[y][x]=='P')
     exits={(x,y) for y in range(H) for x in range(W) if g[y][x]=='E'}
@@ -34,6 +34,8 @@ def run(lv):
         if n[0]=='s':
             _,x,y=n
             r=8 if t(x,y+1)=='J' else rise
+            # Kiste als Stufe: links liegt eine Kiste, die man an eine Wand schieben kann
+            if r==rise and any(g[yy][xx]=='%' for yy in range(H) for xx in range(0,x+1)) and (not passable(x+1,y) or not passable(x-1,y)): r=rise+1
             # Laufen
             for dx in (-1,1):
                 if passable(x+dx,y) and not deadly(x+dx,y): add(('a',x+dx,y))
