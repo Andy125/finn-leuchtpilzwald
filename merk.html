@@ -1087,7 +1087,10 @@ function draw(){
 }
 
 let last=performance.now(),accu=0;
-function loop(now){accu+=Math.min(100,now-last);last=now;while(accu>=1000/60){step();accu-=1000/60}draw();requestAnimationFrame(loop)}
+let fehler='';
+function zeigeFehler(t){if(fehler)return;fehler=String(t).slice(0,90);try{cx.fillStyle='rgba(12,8,30,.9)';cx.fillRect(0,60,W,60);cx.fillStyle='#ffd166';cx.font='9px monospace';cx.textAlign='center';cx.textBaseline='top';cx.fillText('Hoppla, ein Fehler im Spiel:',W/2,70);cx.fillStyle='#fff';cx.fillText(fehler,W/2,86);cx.fillText('Bitte ein Bildschirmfoto schicken.',W/2,102)}catch(e){}}
+window.addEventListener('error',e=>zeigeFehler(e.message||'unbekannt'));
+function loop(now){requestAnimationFrame(loop);if(fehler)return;try{accu+=Math.min(100,now-last);last=now;while(accu>=1000/60){step();accu-=1000/60}draw()}catch(e){zeigeFehler(e&&e.message||e)}}
 const mlEl=document.getElementById('ml');
 if(mlEl){const info=document.getElementById('mlInfo');
  const show=()=>{mlEl.value=LIST.map((w,i)=>w?(i+1)+' '+w:'').filter(Boolean).join('\n');info.textContent=listCount()+' von 100 Bildern eingetragen'};show();
@@ -1098,7 +1101,8 @@ if(mlEl){const info=document.getElementById('mlInfo');
  document.getElementById('mlStats').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure){mstat={};try{localStorage.removeItem('finn-merk-stats')}catch(_){}b.textContent='Lernstand zurückgesetzt';delete b.dataset.sure}else{b.dataset.sure=1;b.textContent='Wirklich? Nochmal tippen'}})}
 window.__finn={dbg:()=>({hT,regions:regions.map(r=>({gx:r.gx,open:r.open,seq:r.seq,step:r.step,done:r.done,play:!!r.play,started:r.started})),bells:bells.map(b=>[b.x,b.y,b.lit,b.inn]),riddles}),maps:()=>LEVELS.map(d=>{const r=build(d.w,d.h,d.cmd);return {name:d.name,g:r.g.map(x=>x.join('')),m:r.movers.map(m=>({x0:m.x0,y0:m.y0,w:m.w,dx:m.dx,dy:m.dy})),grav:d.grav||.32,jv:d.jv||6.1}}),tp:(x,y)=>{p.x=x*16+3;p.y=y*16+2;p.vx=p.vy=0},go:i=>{unlock=LEVELS.length-1;startGame(i)},q:()=>quiz,g:()=>gates.length,get st(){return {state,lvl,x:p&&p.x,y:p&&p.y,hearts:p&&p.hearts,boss:boss&&boss.hp,keys:p&&p.keys,exitHidden:exit&&exit.hidden}}};
 if(!EMBED&&'serviceWorker' in navigator&&location.hostname.endsWith('github.io')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-(document.fonts&&document.fonts.load?document.fonts.load('10px "Pixelify Sans"').catch(()=>{}):Promise.resolve()).then(()=>requestAnimationFrame(loop));
+// Sofort starten: nicht auf die Schrift warten (auf manchen iPads lädt sie nie)
+requestAnimationFrame(loop);
 }
 </script>
 </body>
