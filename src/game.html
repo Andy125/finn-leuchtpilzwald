@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 .embed body{padding:0}.embed .top,.embed .help{display:none!important}
 .embed .case{max-width:none;margin:0;border-radius:0;padding:8px 10px 10px;box-shadow:none;background:#120d2b}
 .embed .screen{display:grid;place-items:center}.embed .screen canvas{width:min(100%,calc((100vh - 112px)*16/9));height:auto;max-width:100%}
-.embed .pad{display:flex!important}.embed .controls{justify-content:space-between!important;margin-top:8px}
+.embed .pad{display:flex!important;gap:0}.embed .pad button+button{margin-left:10px}.embed .mid{gap:0}.embed .mid button+button{margin-left:8px}.embed .controls{justify-content:space-between!important;margin-top:8px}
 </style>
 <script>if(window.FINN_CFG&&window.FINN_CFG.embed)document.documentElement.classList.add('embed')</script>
 </head>
@@ -656,13 +656,23 @@ addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=0});
 const held=new Map(),btns=[...document.querySelectorAll('[data-k]')];
 const keyAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const b=el&&el.closest('[data-k]');return b?b.dataset.k:null};
-function syncTouch(){touch.l=touch.r=touch.j=touch.t=0;for(const k of held.values())if(k)touch[k]=1;btns.forEach(b=>b.classList.toggle('on',!!touch[b.dataset.k]))}
+function syncTouch(){touch.l=touch.r=touch.j=touch.t=0;held.forEach(k=>{if(k)touch[k]=1});btns.forEach(b=>{if(touch[b.getAttribute('data-k')])b.classList.add('on');else b.classList.remove('on')})}
 document.querySelectorAll('.pad').forEach(pad=>{
  pad.addEventListener('pointerdown',e=>{e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(_){}held.set(e.pointerId,keyAt(e));syncTouch();unlockAudio()});
  pad.addEventListener('pointermove',e=>{if(held.has(e.pointerId)){held.set(e.pointerId,keyAt(e));syncTouch()}});
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(ev,e=>{held.delete(e.pointerId);syncTouch()});
  pad.addEventListener('contextmenu',e=>e.preventDefault())});
 cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();tap={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};unlockAudio()});
+// Ältere iPads (vor iOS 13) kennen keine Pointer-Ereignisse: dort mit Touch-Ereignissen steuern
+if(!window.PointerEvent){
+ const tKey=t=>{const el=document.elementFromPoint(t.clientX,t.clientY);const b=el&&el.closest?el.closest('[data-k]'):null;return b?b.getAttribute('data-k'):null};
+ Array.prototype.forEach.call(document.querySelectorAll('.pad'),pad=>{
+  pad.addEventListener('touchstart',e=>{e.preventDefault();for(let i=0;i<e.changedTouches.length;i++){const t=e.changedTouches[i];held.set('t'+t.identifier,tKey(t))}syncTouch();unlockAudio()},{passive:false});
+  pad.addEventListener('touchmove',e=>{e.preventDefault();for(let i=0;i<e.changedTouches.length;i++){const t=e.changedTouches[i];if(held.has('t'+t.identifier))held.set('t'+t.identifier,tKey(t))}syncTouch()},{passive:false});
+  const los=e=>{for(let i=0;i<e.changedTouches.length;i++)held.delete('t'+e.changedTouches[i].identifier);syncTouch()};
+  pad.addEventListener('touchend',los);pad.addEventListener('touchcancel',los)});
+ cv.addEventListener('touchstart',e=>{e.preventDefault();const t=e.changedTouches[0],r=cv.getBoundingClientRect();tap={x:(t.clientX-r.left)/r.width,y:(t.clientY-r.top)/r.height};unlockAudio()},{passive:false});
+}
 function unlockAudio(){if(!muted&&!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
 const pzB=document.getElementById('pz'),muB=document.getElementById('mu');
 function togglePause(){if(state==='quiz'||state==='quizok')return;if(state==='play')state='pause';else if(state==='pause')state='play';pzB.textContent=state==='pause'?'Weiter':'Pause'}
