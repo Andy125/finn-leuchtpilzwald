@@ -1,6 +1,6 @@
 # Finn im Leuchtpilzwald
 
-Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 63 Level in zwanzig Welten, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Fünf Bosskämpfe warten, im letzten Level der Glibberkönig und die Schattenmotte zugleich. Ab Level 44 stehen Rätsel im Mittelpunkt.
+Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 83 Level in zwanzig Welten, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Fünf Bosskämpfe warten, in Level 63 der Glibberkönig und die Schattenmotte zugleich. Ab Level 44 stehen Rätsel im Mittelpunkt, ab Level 64 kommen lange Reisen, die alles mischen.
 
 | Nr. | Level | Neue Idee |
 |---|---|---|
@@ -67,6 +67,26 @@ Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 6
 | 61 | Alles im Takt | Takt, Kiste, Knopf, Kristall |
 | 62 | Die große Prüfung | Alle Rätselarten |
 | 63 | Doppelte Gefahr | Zwei Bosse zugleich |
+| 64 | Großer Moosweg | Lange Reise mit zwei Schlüsseltüren |
+| 65 | Kristallstollen | Zweimal fünf Kristalle |
+| 66 | Abendfähre | Fähren und Aufwinde über Schluchten |
+| 67 | Gletscherpass | Eis, Glocken, Rechentor |
+| 68 | Nebelmoor | Tauchen nach Schlüsseln, zwei Rechentore |
+| 69 | Himmelsleiter | Hoher Turm mit Aufwinden |
+| 70 | Irrlichtwald | Glocken im Dunkeln |
+| 71 | Feuerberg | Knopfbrücken über Lava |
+| 72 | Hebelfabrik | Vier Hebel, Kisten, Takt |
+| 73 | Mondwanderung | Weite Sprünge, Kristalle, Ringe |
+| 74 | Leuchtturmküste | Wind, Tauchen, drei Rechentore |
+| 75 | Gartenlabyrinth | Ringe, Mauern, sieben Kisten |
+| 76 | Burggraben | Kanonen, Schlüssel, Rechentore |
+| 77 | Herbststurm | Glocken gegen den Wind |
+| 78 | Karawanenweg | Kristalle im Treibsand |
+| 79 | Perlengrotte | Langer Tauchgang |
+| 80 | Tempelschatz | Alle Rätselarten |
+| 81 | Dschungelfluss | Flüsse, Federpilze, Kisten |
+| 82 | Sternenbrücke | Taktsterne und Aufwinde |
+| 83 | Finns langer Heimweg | Die längste Reise zum Schluss |
 
 ## Zahlentore
 
