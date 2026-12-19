@@ -1,5 +1,5 @@
 // Offline-Speicher: Das Spiel läuft nach dem ersten Öffnen auch ohne Internet.
-const CACHE = 'finn-v12';
+const CACHE = 'finn-v13';
 const FILES = ['./', './index.html', './merk.html', './manifest.webmanifest', './merk.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' })
       .then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
