@@ -1,6 +1,6 @@
 # Finn im Leuchtpilzwald
 
-Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 83 Level in zwanzig Welten, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Fünf Bosskämpfe warten, in Level 63 der Glibberkönig und die Schattenmotte zugleich. Ab Level 44 stehen Rätsel im Mittelpunkt, ab Level 64 kommen lange Reisen, die alles mischen.
+Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 103 Level in zwanzig Welten, sammelt Glühbeeren, gleitet mit seinen Ohren über Abgründe und verwandelt Gegner mit Leuchtsamen in Blumen. Fünf Bosskämpfe warten, in Level 63 der Glibberkönig und die Schattenmotte zugleich. Ab Level 44 stehen Rätsel im Mittelpunkt, ab Level 64 kommen lange Reisen, die alles mischen. Ab Level 84 wird es anspruchsvoller: Flammendüsen im Takt, Verfolgungsjagden vor Schatten-, Lava-, Sand- und Pressenwänden, steigendes Gift und zwei neue Bosskämpfe.
 
 | Nr. | Level | Neue Idee |
 |---|---|---|
@@ -87,6 +87,26 @@ Ein Jump'n'Run in Pixeloptik. Finn, ein Wüstenfuchs mit Rucksack, reist durch 8
 | 81 | Dschungelfluss | Flüsse, Federpilze, Kisten |
 | 82 | Sternenbrücke | Taktsterne und Aufwinde |
 | 83 | Finns langer Heimweg | Die längste Reise zum Schluss |
+| 84 | Flammenschlucht | Flammendüsen im Takt |
+| 85 | Schattenjagd | Verfolgung vor der Schattenwand |
+| 86 | Kistenturm | Kisten von rechts schieben |
+| 87 | Glockenlabyrinth | Drei Melodien, eine über Flammen |
+| 88 | Lavastrom | Verfolgung vor dem Lavastrom |
+| 89 | Giftturm | Steigendes Gift, Taktblöcke |
+| 90 | Uhrwerkstadt | Kurze Uhren, Hebel, Flammen |
+| 91 | Kristalldom | Zweimal sechs Kristalle |
+| 92 | Sturmklippen | Sturm und Rechentore |
+| 93 | Der Glutkönig | Bosskampf mit Flammendüsen |
+| 94 | Wüstensturm | Verfolgung vor der Sandwand |
+| 95 | Rätselfestung | Vier Rechentore, zwei Schlüssel |
+| 96 | Mondbasis | Flammen und Kristalle bei wenig Schwerkraft |
+| 97 | Eiskanal | Eis, Flammen, Glocken |
+| 98 | Turm der Schatten | Schneller steigendes Gift |
+| 99 | Kometenbahn | Taktsterne, Aufwinde, Fahrstühle |
+| 100 | Der hundertste Weg | Fest mit allem |
+| 101 | Fabrikflucht | Verfolgung vor der Presse |
+| 102 | Tiefseeschlund | Tauchen, sieben Kristalle |
+| 103 | Die letzte Nacht | König, Motte und Flammen |
 
 ## Zahlentore
 
