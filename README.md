@@ -138,3 +138,7 @@ Alles steckt in einer einzigen Datei (`index.html`), ohne Build-Schritt und ohne
 - **Figuren:** Die Pixelbilder stehen als Textzeilen im Code, jeder Buchstabe ist eine Farbe.
 
 Nach einer Änderung in `sw.js` die Zeile `const CACHE = 'finn-v1'` hochzählen (`finn-v2` …), damit iPhones die neue Version laden.
+
+## Sternenpfade
+
+Im Ordner `sternenpfade/` liegt eine zweite Fassung mit 88 Hauptleveln, 20 Bonuspfaden, Sternen, Blütensprüngen, Waldkarte und Lernoptionen: https://andy125.github.io/finn-leuchtpilzwald/sternenpfade/ . Sie speichert ihren Spielstand getrennt und läuft nach dem ersten Öffnen auch offline.
